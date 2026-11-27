@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Link Expired — GeoTrack</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080b10;--border:#1a2030;--accent:#00ff88;--red:#ff3a5c;--text:#e2e8f0;--muted:#4a5568;--card:#0d1117}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Syne',sans-serif;
+  min-height:100vh;
+  padding:2.5rem 1.5rem 3rem;
+}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,255,136,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,136,0.025) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(255,58,92,0.06) 0%,transparent 55%),radial-gradient(ellipse at 20% 80%,rgba(0,255,136,0.04) 0%,transparent 45%);pointer-events:none;z-index:0}
+
+.container{
+  position:relative;z-index:1;
+  width:100%;max-width:460px;
+  margin:0 auto;
+  text-align:center;
+  animation:fadeUp .6s ease both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.sat-wrap{position:relative;width:120px;height:120px;margin:0 auto 2rem}
+.orbit-ring{position:absolute;inset:-20px;border:1px dashed rgba(255,58,92,0.2);border-radius:50%;animation:spin 8s linear infinite}
+.sat-dot{position:absolute;top:-4px;left:50%;width:8px;height:8px;background:var(--red);border-radius:50%;margin-left:-4px;box-shadow:0 0 8px var(--red)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sat-icon{width:120px;height:120px;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.status-badge{display:inline-flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:0.62rem;color:var(--red);text-transform:uppercase;letter-spacing:0.15em;background:rgba(255,58,92,0.08);border:1px solid rgba(255,58,92,0.2);padding:5px 14px;border-radius:2px;margin-bottom:1.5rem}
+.status-dot{width:6px;height:6px;background:var(--red);border-radius:50%;animation:redBlink 1.5s infinite}
+@keyframes redBlink{0%,100%{opacity:1}50%{opacity:.2}}
+
+h1{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;letter-spacing:-0.04em;line-height:1.1;margin-bottom:0.75rem}
+h1 .dim{color:var(--muted)}
+.sub{font-family:'Space Mono',monospace;font-size:0.73rem;color:var(--muted);line-height:1.75;margin-bottom:2rem;max-width:360px;margin-left:auto;margin-right:auto}
+
+.divider{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem}
+.divider-line{flex:1;height:1px;background:var(--border)}
+.divider-text{font-family:'Space Mono',monospace;font-size:0.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;white-space:nowrap}
+
+.info-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.1rem 1.25rem;margin-bottom:1.5rem;text-align:left}
+.info-row{display:flex;align-items:flex-start;gap:12px;padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.info-row:last-child{border-bottom:none;padding-bottom:0}
+.info-row:first-child{padding-top:0}
+.info-icon{font-size:1rem;width:22px;flex-shrink:0;margin-top:1px}
+.info-text{font-family:'Space Mono',monospace;font-size:0.67rem;color:var(--muted);line-height:1.65}
+.info-text strong{color:var(--text);display:block;margin-bottom:3px;font-size:0.72rem}
+
+.btn-primary{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#000;font-family:'Space Mono',monospace;font-size:0.8rem;font-weight:700;padding:.85rem 2rem;border-radius:5px;border:none;cursor:pointer;text-decoration:none;letter-spacing:0.04em;text-transform:uppercase;transition:background .15s,transform .15s,box-shadow .15s;width:100%;margin-bottom:.65rem}
+.btn-primary:hover{background:#00e87a;transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,255,136,0.25)}
+.btn-secondary{display:flex;align-items:center;justify-content:center;gap:8px;background:transparent;color:var(--muted);font-family:'Space Mono',monospace;font-size:0.72rem;padding:.7rem 1.5rem;border-radius:5px;border:1px solid var(--border);cursor:pointer;text-decoration:none;transition:border-color .2s,color .2s;width:100%}
+.btn-secondary:hover{border-color:rgba(0,255,136,0.3);color:var(--accent)}
+
+.footer-text{font-family:'Space Mono',monospace;font-size:0.62rem;color:var(--muted);margin-top:2rem;text-align:center}
+.footer-text a{color:var(--muted);text-decoration:none;transition:color .2s}
+.footer-text a:hover{color:var(--accent)}
+</style>
+<link rel="stylesheet" href="/assets/futuristic.css">
+</head>
+<body>
+<div class="container">
+  <div class="sat-wrap">
+    <div class="orbit-ring"><div class="sat-dot"></div></div>
+    <svg class="sat-icon" viewBox="0 0 120 120" fill="none">
+      <rect x="44" y="44" width="32" height="32" rx="4" fill="rgba(255,58,92,0.12)" stroke="rgba(255,58,92,0.4)" stroke-width="1.5"/>
+      <rect x="10" y="52" width="28" height="16" rx="2" fill="rgba(255,58,92,0.08)" stroke="rgba(255,58,92,0.25)" stroke-width="1"/>
+      <line x1="19" y1="52" x2="19" y2="68" stroke="rgba(255,58,92,0.2)" stroke-width="0.8"/>
+      <line x1="28" y1="52" x2="28" y2="68" stroke="rgba(255,58,92,0.2)" stroke-width="0.8"/>
+      <line x1="38" y1="60" x2="44" y2="60" stroke="rgba(255,58,92,0.3)" stroke-width="1"/>
+      <rect x="82" y="52" width="28" height="16" rx="2" fill="rgba(255,58,92,0.08)" stroke="rgba(255,58,92,0.25)" stroke-width="1"/>
+      <line x1="91" y1="52" x2="91" y2="68" stroke="rgba(255,58,92,0.2)" stroke-width="0.8"/>
+      <line x1="100" y1="52" x2="100" y2="68" stroke="rgba(255,58,92,0.2)" stroke-width="0.8"/>
+      <line x1="76" y1="60" x2="82" y2="60" stroke="rgba(255,58,92,0.3)" stroke-width="1"/>
+      <line x1="60" y1="44" x2="60" y2="28" stroke="rgba(255,58,92,0.35)" stroke-width="1" stroke-dasharray="2 2"/>
+      <circle cx="60" cy="26" r="3" fill="none" stroke="rgba(255,58,92,0.4)" stroke-width="1"/>
+      <path d="M48 32 Q52 24 60 24" stroke="rgba(255,58,92,0.2)" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+      <path d="M44 36 Q52 20 60 20" stroke="rgba(255,58,92,0.12)" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+      <line x1="52" y1="52" x2="68" y2="68" stroke="rgba(255,58,92,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="68" y1="52" x2="52" y2="68" stroke="rgba(255,58,92,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div class="status-badge"><div class="status-dot"></div>Signal lost</div>
+
+  <h1>Link <span class="dim">has</span><br>expired</h1>
+  <p class="sub">The tracking link you followed is no longer active. Links expire automatically to protect privacy and keep the platform fast.</p>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-text">Why did this happen?</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="info-card">
+    <div class="info-row">
+      <div class="info-icon">⏱</div>
+      <div class="info-text"><strong>Short expiry window</strong>Links can be set from 1 to 24 hours. This one passed its window.</div>
+    </div>
+    <div class="info-row">
+      <div class="info-icon">🔒</div>
+      <div class="info-text"><strong>Privacy by design</strong>Expired links stop collecting data automatically — no lingering exposure.</div>
+    </div>
+    <div class="info-row">
+      <div class="info-icon">🔄</div>
+      <div class="info-text"><strong>Need a new link?</strong>Log in to your dashboard and generate a fresh tracking link in seconds.</div>
+    </div>
+  </div>
+
+  <a href="/" class="btn-primary">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    Generate a new link
+  </a>
+  <a href="/dashboard" class="btn-secondary">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    Back to dashboard
+  </a>
+
+  <p class="footer-text"><a href="/">GeoTrack</a> &nbsp;·&nbsp; <a href="/donate">Support us ❤️</a></p>
+</div>
+<script src="/assets/fx.js" defer></script>
+</body>
+</html>
